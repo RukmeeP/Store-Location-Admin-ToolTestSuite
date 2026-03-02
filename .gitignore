@@ -2,6 +2,9 @@ target/
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
+Reports/
+.allure/
+.allure-results/
 
 ### IntelliJ IDEA ###
 .idea/modules.xml
@@ -11,10 +14,6 @@ target/
 *.iws
 *.iml
 *.ipr
-.allure
-.allure-results
-.allure-report
-.Reports
 
 ### Eclipse ###
 .apt_generated

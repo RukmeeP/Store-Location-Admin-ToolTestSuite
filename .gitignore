@@ -5,6 +5,7 @@ target/
 Reports/
 .allure/
 .allure-results/
+allure-results/
 
 ### IntelliJ IDEA ###
 .idea/modules.xml

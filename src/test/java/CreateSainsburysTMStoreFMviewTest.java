@@ -1,10 +1,12 @@
 import com.microsoft.playwright.*;
-import com.microsoft.playwright.options.*;
-import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
+import com.microsoft.playwright.options.AriaRole;
+import com.microsoft.playwright.options.WaitUntilState;
 
 import java.io.FileInputStream;
 import java.io.IOException;
-import java.util.*;
+import java.util.Properties;
+
+import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 public class CreateSainsburysTMStoreFMviewTest {
     public static void main(String[] args) {
@@ -36,7 +38,7 @@ public class CreateSainsburysTMStoreFMviewTest {
             page.getByLabel("Select store type").selectOption("TM");
             page.getByLabel("Select type of substore to").getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Create sub-store")).click();
             page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Full Store Name *")).click();
-            page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Full Store Name *")).fill("TM for "+testData.getProperty("parentStoreNumber"));
+            page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Full Store Name *")).fill("TM for " + testData.getProperty("parentStoreNumber"));
             page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Store Open Date*")).click();
             page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Monday, 20th October")).click();
             page.locator(".ds-c-box.ds-c-box--padding.contactDetailsContainer").first().click();
@@ -45,7 +47,7 @@ public class CreateSainsburysTMStoreFMviewTest {
             page.waitForTimeout(4000);
             assertThat(page.getByText("Successfully created storeDismiss message")).isVisible();
             page.waitForTimeout(10000);
-            page.navigate(testData.getProperty("url")+"store/sainsburys/1011" + testData.getProperty("parentStoreNumber"), new Page.NavigateOptions().setWaitUntil(WaitUntilState.DOMCONTENTLOADED));
+            page.navigate(testData.getProperty("url") + "store/sainsburys/1011" + testData.getProperty("parentStoreNumber"), new Page.NavigateOptions().setWaitUntil(WaitUntilState.DOMCONTENTLOADED));
             assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Store Type: Travel Money"))).isVisible();
             assertThat(page.getByText("Store Status: To-be-opened")).isVisible();
             assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Store Number :"))).isVisible();

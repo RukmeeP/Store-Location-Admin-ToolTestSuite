@@ -1,5 +1,6 @@
 import com.microsoft.playwright.*;
-import com.microsoft.playwright.options.*;
+import com.microsoft.playwright.options.AriaRole;
+import com.microsoft.playwright.options.WaitUntilState;
 
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -11,13 +12,13 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 public class BulkEditAddFacilityTest {
     public static void main(String[] args) {
 
-            Properties testData = new Properties();
-            try (FileInputStream fis = new FileInputStream("src/test/resources/test-data.properties")) {
-                testData.load(fis);
-            } catch (IOException e) {
-                System.err.println("Failed to load test data: " + e.getMessage());
-                return;
-            }
+        Properties testData = new Properties();
+        try (FileInputStream fis = new FileInputStream("src/test/resources/test-data.properties")) {
+            testData.load(fis);
+        } catch (IOException e) {
+            System.err.println("Failed to load test data: " + e.getMessage());
+            return;
+        }
         try (Playwright playwright = Playwright.create()) {
             Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions()
                     .setHeadless(false));
@@ -48,7 +49,7 @@ public class BulkEditAddFacilityTest {
             page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName("Facilities")).click();
             assertThat(page.getByText("Blue badge parking")).isVisible();
 
-           // assertThat(page.getByLabel("Facilities")).matchesAriaSnapshot("- text: Blue badge parking");
+            // assertThat(page.getByLabel("Facilities")).matchesAriaSnapshot("- text: Blue badge parking");
             assertThat(page.getByLabel("Facilities")).containsText("Baskets on wheels");
             assertThat(page.getByLabel("Facilities")).containsText("Blue badge parking");
 

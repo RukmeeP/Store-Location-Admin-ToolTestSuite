@@ -1,12 +1,14 @@
 import com.microsoft.playwright.*;
-import com.microsoft.playwright.options.*;
-import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
+import com.microsoft.playwright.options.AriaRole;
+import com.microsoft.playwright.options.WaitUntilState;
 import org.junit.jupiter.api.*;
 
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.Properties;
 import java.util.regex.Pattern;
+
+import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 
 /**
@@ -19,11 +21,46 @@ import java.util.regex.Pattern;
 //@Disabled
 
 public final class LoginAndDashboardTest {
-    private LoginAndDashboardTest(){}
     private Playwright playwright;
     private Browser browser;
     private BrowserContext context;
     private Page page;
+    private LoginAndDashboardTest() {
+    }
+
+    /**
+     * Test login and dashboard visibility.
+     */
+
+
+    public static void loginAndVerify(Page page) {
+        Properties testData = new Properties();
+        try (FileInputStream fis = new FileInputStream("src/test/resources/test-data.properties")) {
+            testData.load(fis);
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to load test data", e);
+        }
+        page.navigate(testData.getProperty("url"), new Page.NavigateOptions().setWaitUntil(WaitUntilState.DOMCONTENTLOADED));
+        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Enter your email, phone, or")).click();
+        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Enter your email, phone, or")).fill("rukmee.patel@jstest3.onmicrosoft.com");
+        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Next")).click();
+        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Enter the password for rukmee")).click();
+        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Enter the password for rukmee")).fill("Hetansh@123");
+        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Sign in")).click();
+        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Yes")).click();
+        assertThat(page.locator("div").filter(new Locator.FilterOptions().setHasText(Pattern.compile("^Select Your Branddismiss$"))).first()).isVisible();
+        assertThat(page.getByText("Store Locations Admin").nth(1)).isVisible();
+        assertThat(page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Categories"))).isVisible();
+        assertThat(page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Facilities"))).isVisible();
+        assertThat(page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Bulk Edits"))).isVisible();
+        assertThat(page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Export Data"))).isVisible();
+        assertThat(page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Welcome to the Store Locations Admin Tool!"))).isVisible();
+
+        // assertions
+        assertThat(page.locator("div")
+                .filter(new Locator.FilterOptions().setHasText(Pattern.compile("^Select Your Branddismiss$"))).first()).isVisible();
+        assertThat(page.getByText("Store Locations Admin").nth(1)).isVisible();
+    }
 
     /**
      * Setup Playwright and browser before each test.
@@ -45,6 +82,9 @@ public final class LoginAndDashboardTest {
         browser.close();
         playwright.close();
     }
+
+
+    // reusable method to login and verify dashboard elements
 
     /**
      * Test login and dashboard visibility.
@@ -81,42 +121,6 @@ public final class LoginAndDashboardTest {
             assertThat(page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Export Data"))).isVisible();
             assertThat(page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Welcome to the Store Locations Admin Tool!"))).isVisible();
         }
-    }
-
-
-    // reusable method to login and verify dashboard elements
-    /**
-     * Test login and dashboard visibility.
-     */
-
-
-    public static void loginAndVerify(Page page) {
-        Properties testData = new Properties();
-        try (FileInputStream fis = new FileInputStream("src/test/resources/test-data.properties")) {
-            testData.load(fis);
-        } catch (IOException e) {
-            throw new RuntimeException("Failed to load test data", e);
-        }
-        page.navigate(testData.getProperty("url"), new Page.NavigateOptions().setWaitUntil(WaitUntilState.DOMCONTENTLOADED));
-        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Enter your email, phone, or")).click();
-        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Enter your email, phone, or")).fill("rukmee.patel@jstest3.onmicrosoft.com");
-        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Next")).click();
-        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Enter the password for rukmee")).click();
-        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Enter the password for rukmee")).fill("Hetansh@123");
-        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Sign in")).click();
-        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Yes")).click();
-        assertThat(page.locator("div").filter(new Locator.FilterOptions().setHasText(Pattern.compile("^Select Your Branddismiss$"))).first()).isVisible();
-        assertThat(page.getByText("Store Locations Admin").nth(1)).isVisible();
-        assertThat(page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Categories"))).isVisible();
-        assertThat(page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Facilities"))).isVisible();
-        assertThat(page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Bulk Edits"))).isVisible();
-        assertThat(page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Export Data"))).isVisible();
-        assertThat(page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Welcome to the Store Locations Admin Tool!"))).isVisible();
-
-        // assertions
-        assertThat(page.locator("div")
-                .filter(new Locator.FilterOptions().setHasText(Pattern.compile("^Select Your Branddismiss$"))).first()).isVisible();
-        assertThat(page.getByText("Store Locations Admin").nth(1)).isVisible();
     }
 
 }

@@ -1,11 +1,13 @@
 import com.microsoft.playwright.*;
-import com.microsoft.playwright.options.*;
-import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
+import com.microsoft.playwright.options.AriaRole;
+import com.microsoft.playwright.options.LoadState;
+import com.microsoft.playwright.options.WaitUntilState;
 
 import java.io.FileInputStream;
 import java.io.IOException;
-import java.util.*;
-import java.util.regex.Pattern;
+import java.util.Properties;
+
+import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 public class CreateAndEditSainsburysSpecsaversStoreTest {
     public static void main(String[] args) {
@@ -51,76 +53,77 @@ public class CreateAndEditSainsburysSpecsaversStoreTest {
             page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("store search")).fill("10616301");
             page.getByText("- Specsavers For 6301").click();
             page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Edit Store")).click();
-                // Call editSpecsavers after navigating to the edit page
-                editSpecsavers(page, testData);
+            // Call editSpecsavers after navigating to the edit page
+            editSpecsavers(page, testData);
         }
     }
+
     public static void editSpecsavers(Page page, Properties testData) {
 //                    page.navigate(testData.getProperty("url")+"store/sainsburys/1061" + testData.getProperty("parentStoreNumber"), new Page.NavigateOptions().setWaitUntil(WaitUntilState.DOMCONTENTLOADED));
 //                    assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Store Type: Specsavers"))).isVisible();
 //                    assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Store Number :"))).isVisible();
 //                    page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Edit Store")).click();
-                    page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Specsavers Booking")).click();
-                    page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Specsavers Booking")).fill("www.spcsavers.com");
-                    page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Public Telephone")).click();
-                    page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Public Telephone")).fill("2342984943");
-                    page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Private Telephone")).click();
-                    page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Private Telephone")).fill("4252342355");
-                    page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Store Manager")).click();
-                    page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Store Manager")).fill("riya mira");
-                    page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("County")).click();
-                    page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("County")).fill("test");
-                    page.getByRole(AriaRole.SWITCH, new Page.GetByRoleOptions().setName("Inherits location from parent")).check();
-                    page.locator("summary").filter(new Locator.FilterOptions().setHasText("Commercial Operations")).click();
-                    page.getByTestId("pickingType").getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Open menu")).click();
-                    page.getByText("Picking Store").click();
-                    page.getByTestId("delivery-combobox").getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Open menu")).click();
-                    page.getByText("Priority Store").click();
-                    page.getByTestId("weather-combobox").getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Open menu")).click();
-                    page.getByTestId("weather-combobox").getByText("London").click();
-                    page.locator("span").filter(new Locator.FilterOptions().setHasText("Opening Times")).first().click();
-                    page.locator("label").filter(new Locator.FilterOptions().setHasText("Inherits Opening times from")).click();
-                    page.locator("span").filter(new Locator.FilterOptions().setHasText("Temporary closures")).first().click();
-                    page.getByRole(AriaRole.SWITCH, new Page.GetByRoleOptions().setName("Inherits closed info from")).check();
-                    page.locator("summary").filter(new Locator.FilterOptions().setHasText("Exception Times")).click();
-                    page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Add a new exception time")).click();
-                    page.getByRole(AriaRole.CELL, new Page.GetByRoleOptions().setName("Open calendar")).getByTestId("Calendar-input-element").click();
-                    page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Thursday, 23rd October")).click();
-                    page.getByLabel("Exception Times Table").getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Open menu")).click();
-                    page.getByText("Boxing Day").click();
-                    page.getByTestId("ClosedHour").getByLabel("").check();
-                    page.locator("span").filter(new Locator.FilterOptions().setHasText("Customer Notice")).first().click();
-                    page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Message")).click();
-                    page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Message")).fill("test call");
-                    page.locator("span").filter(new Locator.FilterOptions().setHasText("Facilities")).first().click();
-                    page.getByText("Adult Eye Tests").click();
-                    page.locator("label").filter(new Locator.FilterOptions().setHasText("Home eye tests")).click();
-                    page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Save")).click();
-                    page.waitForTimeout(2000);
-                    page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Yes")).click();
-                    page.waitForTimeout(4000);
-                    assertThat(page.getByText("Successfully updated storeDismiss message")).isVisible();
-                    page.waitForTimeout(10000);
-                    page.navigate(testData.getProperty("url")+"store/sainsburys/1061" + testData.getProperty("parentStoreNumber"), new Page.NavigateOptions().setWaitUntil(WaitUntilState.DOMCONTENTLOADED));
-                    assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Specsavers Booking: www."))).isVisible();
-                    assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Public Telephone:"))).isVisible();
-                    assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Private Telephone:"))).isVisible();
-                    assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Store Manager: riya mira"))).isVisible();
-                    page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName("Commercial Operations")).click();
-                    assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Picking Type: Picking Store"))).isVisible();
-                    assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Delivery Priority: Priority"))).isVisible();
-                    assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Weather Region: London"))).isVisible();
-                    page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName("Operating Times")).click();
-                    assertThat(page.getByLabel("Exception Times Table")).isVisible();
-                    page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName("Customer Notice")).click();
-                    assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Message: test call"))).isVisible();
-                    page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName("Facilities")).click();
-                    assertThat(page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Specsavers Services"))).isVisible();
-                    assertThat(page.getByText("Adult Eye Tests")).isVisible();
-                    assertThat(page.getByText("Home eye tests")).isVisible();
-                    page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName("Audit History")).click();
-                    assertThat(page.getByRole(AriaRole.TABPANEL, new Page.GetByRoleOptions().setName("Audit History"))).isVisible();
-                }
+        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Specsavers Booking")).click();
+        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Specsavers Booking")).fill("www.spcsavers.com");
+        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Public Telephone")).click();
+        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Public Telephone")).fill("2342984943");
+        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Private Telephone")).click();
+        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Private Telephone")).fill("4252342355");
+        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Store Manager")).click();
+        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Store Manager")).fill("riya mira");
+        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("County")).click();
+        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("County")).fill("test");
+        page.getByRole(AriaRole.SWITCH, new Page.GetByRoleOptions().setName("Inherits location from parent")).check();
+        page.locator("summary").filter(new Locator.FilterOptions().setHasText("Commercial Operations")).click();
+        page.getByTestId("pickingType").getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Open menu")).click();
+        page.getByText("Picking Store").click();
+        page.getByTestId("delivery-combobox").getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Open menu")).click();
+        page.getByText("Priority Store").click();
+        page.getByTestId("weather-combobox").getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Open menu")).click();
+        page.getByTestId("weather-combobox").getByText("London").click();
+        page.locator("span").filter(new Locator.FilterOptions().setHasText("Opening Times")).first().click();
+        page.locator("label").filter(new Locator.FilterOptions().setHasText("Inherits Opening times from")).click();
+        page.locator("span").filter(new Locator.FilterOptions().setHasText("Temporary closures")).first().click();
+        page.getByRole(AriaRole.SWITCH, new Page.GetByRoleOptions().setName("Inherits closed info from")).check();
+        page.locator("summary").filter(new Locator.FilterOptions().setHasText("Exception Times")).click();
+        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Add a new exception time")).click();
+        page.getByRole(AriaRole.CELL, new Page.GetByRoleOptions().setName("Open calendar")).getByTestId("Calendar-input-element").click();
+        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Thursday, 23rd October")).click();
+        page.getByLabel("Exception Times Table").getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Open menu")).click();
+        page.getByText("Boxing Day").click();
+        page.getByTestId("ClosedHour").getByLabel("").check();
+        page.locator("span").filter(new Locator.FilterOptions().setHasText("Customer Notice")).first().click();
+        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Message")).click();
+        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Message")).fill("test call");
+        page.locator("span").filter(new Locator.FilterOptions().setHasText("Facilities")).first().click();
+        page.getByText("Adult Eye Tests").click();
+        page.locator("label").filter(new Locator.FilterOptions().setHasText("Home eye tests")).click();
+        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Save")).click();
+        page.waitForTimeout(2000);
+        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Yes")).click();
+        page.waitForTimeout(4000);
+        assertThat(page.getByText("Successfully updated storeDismiss message")).isVisible();
+        page.waitForTimeout(10000);
+        page.navigate(testData.getProperty("url") + "store/sainsburys/1061" + testData.getProperty("parentStoreNumber"), new Page.NavigateOptions().setWaitUntil(WaitUntilState.DOMCONTENTLOADED));
+        assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Specsavers Booking: www."))).isVisible();
+        assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Public Telephone:"))).isVisible();
+        assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Private Telephone:"))).isVisible();
+        assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Store Manager: riya mira"))).isVisible();
+        page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName("Commercial Operations")).click();
+        assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Picking Type: Picking Store"))).isVisible();
+        assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Delivery Priority: Priority"))).isVisible();
+        assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Weather Region: London"))).isVisible();
+        page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName("Operating Times")).click();
+        assertThat(page.getByLabel("Exception Times Table")).isVisible();
+        page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName("Customer Notice")).click();
+        assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Message: test call"))).isVisible();
+        page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName("Facilities")).click();
+        assertThat(page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Specsavers Services"))).isVisible();
+        assertThat(page.getByText("Adult Eye Tests")).isVisible();
+        assertThat(page.getByText("Home eye tests")).isVisible();
+        page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName("Audit History")).click();
+        assertThat(page.getByRole(AriaRole.TABPANEL, new Page.GetByRoleOptions().setName("Audit History"))).isVisible();
+    }
 }
 
 

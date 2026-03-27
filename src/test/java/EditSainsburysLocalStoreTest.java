@@ -1,8 +1,10 @@
 import com.microsoft.playwright.*;
-import com.microsoft.playwright.options.*;
-import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
-import java.util.*;
+import com.microsoft.playwright.options.AriaRole;
+import com.microsoft.playwright.options.WaitUntilState;
+
 import java.util.regex.Pattern;
+
+import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 public class EditSainsburysLocalStoreTest {
     public static void main(String[] args) {
@@ -11,7 +13,7 @@ public class EditSainsburysLocalStoreTest {
                     .setHeadless(false));
             BrowserContext context = browser.newContext();
             Page page = context.newPage();
-            page.navigate("https://admin-v2-stg.slr-devel.js-devops.co.uk/",new Page.NavigateOptions().setWaitUntil(WaitUntilState.DOMCONTENTLOADED));
+            page.navigate("https://admin-v2-stg.slr-devel.js-devops.co.uk/", new Page.NavigateOptions().setWaitUntil(WaitUntilState.DOMCONTENTLOADED));
 //            page.navigate("https://login.microsoftonline.com/b2eb8529-51f8-4d43-92bf-85201eea6023/oauth2/authorize?approval_prompt=force&client_id=cea2072e-3a22-456e-a2a0-5191d4614ff7&redirect_uri=https%3A%2F%2Flogin.slr-devel.js-devops.co.uk%2Foauth2%2Fcallback&response_type=code&scope=openid&state=7281f22ee3851953e86bcb528eed900b%3Ahttps%3A%2F%2Fadmin-v2-stg.slr-devel.js-devops.co.uk%2F&sso_reload=true");
             page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Enter your email, phone, or")).click();
             page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Enter your email, phone, or")).fill("rukmee.patel@jstest3.onmicrosoft.com");

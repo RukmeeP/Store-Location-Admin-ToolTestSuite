@@ -67,17 +67,14 @@
 //
 
 
-
-
-
 import com.microsoft.playwright.*;
 import com.microsoft.playwright.junit.UsePlaywright;
-import com.microsoft.playwright.options.*;
-import org.junit.jupiter.api.*;
-
-import java.util.List;
-import java.util.Objects;
-import java.util.regex.Pattern;
+import com.microsoft.playwright.options.AriaRole;
+import com.microsoft.playwright.options.WaitUntilState;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
@@ -92,28 +89,8 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @Tag("ui")
 public class DeleteTestCategoriesTest {
-    static Page page;
     private static final int NAV_TIMEOUT = 30000; // 30 seconds
-
-    /**
-     * Main test method to login and delete categories containing "test".
-     */
-    @Test
-    @DisplayName("Delete all 'test' categories")
-    void deleteCategory() {
-        try (Playwright playwright = Playwright.create()) {
-            Browser browser = playwright.chromium().launch(
-                    new BrowserType.LaunchOptions().setHeadless(false)
-            );
-            BrowserContext context = browser.newContext();
-            page = context.newPage();
-            // Increase default timeout (if needed)
-            page.setDefaultTimeout(60000);
-            testLoginAndDashboard();
-            deleteTestCategories();
-            browser.close();
-        }
-    }
+    static Page page;
 
     /**
      * Logs into the admin portal and lands on the dashboard.
@@ -149,7 +126,7 @@ public class DeleteTestCategoriesTest {
         page.getByText("Delete").click();
         page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Choose category *")).click();
 //        page.locator("div").filter(new Locator.FilterOptions().setHasText(Pattern.compile("^Open menu$"))).click();
-      //  List<Locator> categories = page.locator(".category-row").all(); // Replace .category-row with actual selector
+        //  List<Locator> categories = page.locator(".category-row").all(); // Replace .category-row with actual selector
         boolean found = false;
         while (true) {
             Locator comboBox = page.locator("input[name='delete-category']");
@@ -227,6 +204,26 @@ public class DeleteTestCategoriesTest {
     private static void waitForDeletionConfirmation() {
         page.waitForTimeout(30000);
         assertThat(page.getByText("Category deleted")).isVisible();
+    }
+
+    /**
+     * Main test method to login and delete categories containing "test".
+     */
+    @Test
+    @DisplayName("Delete all 'test' categories")
+    void deleteCategory() {
+        try (Playwright playwright = Playwright.create()) {
+            Browser browser = playwright.chromium().launch(
+                    new BrowserType.LaunchOptions().setHeadless(false)
+            );
+            BrowserContext context = browser.newContext();
+            page = context.newPage();
+            // Increase default timeout (if needed)
+            page.setDefaultTimeout(60000);
+            testLoginAndDashboard();
+            deleteTestCategories();
+            browser.close();
+        }
     }
 }
 

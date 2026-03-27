@@ -1,6 +1,5 @@
 import com.microsoft.playwright.*;
 import com.microsoft.playwright.options.AriaRole;
-import com.microsoft.playwright.options.WaitUntilState;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.parallel.Execution;
 import org.junit.jupiter.api.parallel.ExecutionMode;
@@ -8,7 +7,6 @@ import org.junit.jupiter.api.parallel.ExecutionMode;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.time.LocalDate;
-
 import java.util.Properties;
 import java.util.regex.Pattern;
 
@@ -28,16 +26,14 @@ import static java.sql.DriverManager.println;
 //@Disabled
 
 public class CreateSainsburysMainStoreTest {
+    // Increased timeout for page navigation (in milliseconds)
+    private static final int PAGE_TIMEOUT = 60000; // 60 seconds
+    private static final int NAVIGATION_TIMEOUT = 60000; // 60 seconds
+    int storeNumber = Utility.getRandomFourDigitNumber();
     private Playwright playwright;
     private Browser browser;
     private BrowserContext context;
     private Page page;
-
-    int storeNumber = Utility.getRandomFourDigitNumber();
-
-    // Increased timeout for page navigation (in milliseconds)
-    private static final int PAGE_TIMEOUT = 60000; // 60 seconds
-    private static final int NAVIGATION_TIMEOUT = 60000; // 60 seconds
 
     /**
      * Setup Playwright and browser once for all tests in this class.
@@ -125,7 +121,7 @@ public class CreateSainsburysMainStoreTest {
         page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Create Store")).click();
         page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Yes")).click();
         assertThat(page.getByText("Successfully created store")).isVisible();
-        
+
         // Save store number and details to global context for use in other test classes
         TestDataContext.setStoreNumber(storeNumber);
         TestDataContext.setStoreType("Main");
@@ -225,7 +221,7 @@ public class CreateSainsburysMainStoreTest {
         page.locator("span").filter(new Locator.FilterOptions().setHasText("Temporary closures")).first().click();
         page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Closed On")).click();
         LocalDate targetDate = LocalDate.now().plusDays(8);
-      //  String formattedDate = Utility.formatDateWithSuffix(targetDate);
+        //  String formattedDate = Utility.formatDateWithSuffix(targetDate);
         String formattedDate = Utility.prepareDateAndAdvanceIfNeeded(targetDate, page);
         page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(formattedDate)).click();
         page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Reopens On")).click();
@@ -239,8 +235,8 @@ public class CreateSainsburysMainStoreTest {
         page.locator("span").filter(new Locator.FilterOptions().setHasText("Exception Times")).first().click();
         page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Add a new exception time")).click();
         page.getByRole(AriaRole.CELL, new Page.GetByRoleOptions().setName("Open calendar")).getByTestId("Calendar-input-element").click();
-         targetDate = LocalDate.now().plusDays(12);
-         formattedDate = Utility.prepareDateAndAdvanceIfNeeded(targetDate, page);
+        targetDate = LocalDate.now().plusDays(12);
+        formattedDate = Utility.prepareDateAndAdvanceIfNeeded(targetDate, page);
         page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(formattedDate)).click();
         page.getByLabel("Exception Times Table").getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Open menu")).click();
         page.getByText("Bank Holiday").click();

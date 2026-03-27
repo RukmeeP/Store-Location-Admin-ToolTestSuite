@@ -1,17 +1,17 @@
 import com.microsoft.playwright.*;
-import com.microsoft.playwright.options.*;
+import com.microsoft.playwright.options.AriaRole;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.parallel.Execution;
 import org.junit.jupiter.api.parallel.ExecutionMode;
 
-import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
-import static java.sql.DriverManager.println;
-
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.time.LocalDate;
-import java.util.*;
+import java.util.Properties;
 import java.util.regex.Pattern;
+
+import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
+import static java.sql.DriverManager.println;
 
 /**
  * JUnit test for creating and editing Sainsburys Local stores using Playwright.
@@ -24,17 +24,14 @@ import java.util.regex.Pattern;
 @Tag("ui")
 
 public class CreateSainsburysLocalStoreTest {
+    // Increased timeout for page navigation (in milliseconds)
+    private static final int PAGE_TIMEOUT = 60000; // 60 seconds
+    private static final int NAVIGATION_TIMEOUT = 60000; // 60 seconds
     private Playwright playwright;
     private Browser browser;
     private BrowserContext context;
     private Page page;
-
     private int storeNumber = Utility.getRandomFourDigitNumber();
-
-    // Increased timeout for page navigation (in milliseconds)
-    private static final int PAGE_TIMEOUT = 60000; // 60 seconds
-    private static final int NAVIGATION_TIMEOUT = 60000; // 60 seconds
-
 
     /**
      * Setup Playwright and browser once for all tests in this class.
@@ -121,8 +118,9 @@ public class CreateSainsburysLocalStoreTest {
         page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("County")).fill(testData.getProperty("County"));
         page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Create Store")).click();
         page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Yes")).click();
+
         assertThat(page.getByText("Successfully created store")).isVisible();
-        
+
         // Save store number and details to global context for use in other test classes
         TestDataContext.setStoreNumber(storeNumber);
         TestDataContext.setStoreType("Local");
@@ -154,6 +152,7 @@ public class CreateSainsburysLocalStoreTest {
         assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Region: JS Region"))).isVisible();
 
     }
+
 
     @Test
     @Order(2)

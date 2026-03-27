@@ -1,31 +1,11 @@
 import com.microsoft.playwright.*;
 import com.microsoft.playwright.junit.UsePlaywright;
-import com.microsoft.playwright.options.*;
+import com.microsoft.playwright.options.AriaRole;
 import org.junit.jupiter.api.Test;
 
 @UsePlaywright
 public class DeleteTestCategories {
     static Page page;
-
-
-    @Test
-    public void DeleteCategory() {
-        try (Playwright playwright = Playwright.create()) {
-            Browser browser = playwright.chromium().launch(
-                    new BrowserType.LaunchOptions().setHeadless(false)
-            );
-            BrowserContext context = browser.newContext();
-            page = context.newPage();
-
-            // Step 1: Login
-            testLoginAndDashboard();
-
-            // Step 2: Delete all categories containing "test"
-            deleteTestCategories();
-
-            browser.close();
-        }
-    }
 
     static void testLoginAndDashboard() {
         page.navigate("https://admin-v2-stg.slr-devel.js-devops.co.uk/");
@@ -68,6 +48,25 @@ public class DeleteTestCategories {
 
             // Refresh to avoid stale locators
             page.navigate("https://admin-v2-stg.slr-devel.js-devops.co.uk/categories");
+        }
+    }
+
+    @Test
+    public void DeleteCategory() {
+        try (Playwright playwright = Playwright.create()) {
+            Browser browser = playwright.chromium().launch(
+                    new BrowserType.LaunchOptions().setHeadless(false)
+            );
+            BrowserContext context = browser.newContext();
+            page = context.newPage();
+
+            // Step 1: Login
+            testLoginAndDashboard();
+
+            // Step 2: Delete all categories containing "test"
+            deleteTestCategories();
+
+            browser.close();
         }
     }
 }

@@ -1,7 +1,8 @@
 import com.microsoft.playwright.*;
-import com.microsoft.playwright.options.*;
+import com.microsoft.playwright.options.AriaRole;
+import com.microsoft.playwright.options.WaitUntilState;
+
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
-import java.util.*;
 
 public class EditSainsburysTMStoreTest {
     public static void main(String[] args) {
@@ -10,7 +11,7 @@ public class EditSainsburysTMStoreTest {
                     .setHeadless(false));
             BrowserContext context = browser.newContext();
             Page page = context.newPage();
-            page.navigate("https://admin-v2-stg.slr-devel.js-devops.co.uk/store/sainsburys/10117227",new Page.NavigateOptions().setWaitUntil(WaitUntilState.DOMCONTENTLOADED));
+            page.navigate("https://admin-v2-stg.slr-devel.js-devops.co.uk/store/sainsburys/10117227", new Page.NavigateOptions().setWaitUntil(WaitUntilState.DOMCONTENTLOADED));
 //
 //            page.navigate("");
             page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Edit Store")).click();

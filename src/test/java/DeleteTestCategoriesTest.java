@@ -102,7 +102,7 @@ public class DeleteTestCategoriesTest {
         );
         // page.navigate("https://admin-v2-stg.slr-devel.js-devops.co.uk/", new Page.NavigateOptions().setTimeout(NAV_TIMEOUT));
         // Wait for login textbox to be visible
-        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Enter your email, phone, or")).fill("rukmee.patel@jstest3.onmicrosoft.com");
+        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Enter your email, phone, or")).fill(" rukmee.patel@jstest3.onmicrosoft.com");
 //        page.waitForSelector("input[aria-label='Enter your email, phone, or']", new Page.WaitForSelectorOptions().setTimeout(NAV_TIMEOUT));
         System.out.println("Login page loaded.");
         Locator emailField = page.locator("input[type='email']");

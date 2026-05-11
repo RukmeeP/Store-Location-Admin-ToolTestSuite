@@ -7,9 +7,9 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
 public class Utility {
-    private static final int INITIAL_STORE_NUMBER = 9000;
+    private static final int INITIAL_STORE_NUMBER = 9600;
     private static final int MAX_FOUR_DIGIT_STORE_NUMBER = 9999;
-    private static final java.nio.file.Path STORE_NUMBER_SEQUENCE_FILE = java.nio.file.Path.of("target", "store-number-sequence.txt");
+    private static final java.nio.file.Path STORE_NUMBER_SEQUENCE_FILE = java.nio.file.Path.of("src", "test", "resources", "store-number-sequence.txt");
 
     public static synchronized int getRandomFourDigitNumber() {
         int lastUsedStoreNumber = readLastUsedStoreNumber();

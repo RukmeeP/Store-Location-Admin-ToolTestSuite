@@ -32,7 +32,7 @@ public class CreateSainsburysPFSStoreTest {
     private BrowserContext context;
     private Page page;
     private int parentStoreNumber;
-    private int pfsStoreNumber = 9816;
+    private int pfsStoreNumber ;
 
     @BeforeAll
     void setUp() {
@@ -178,9 +178,9 @@ public class CreateSainsburysPFSStoreTest {
 
         page.navigate(testData.getProperty("url") + "store/sainsburys/" + pfsStoreNumber);
         assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Store Type: Pfs"))).isVisible();
-       // assertThat(page.getByText("Store Status: To-be-opened")).isVisible();
+        assertThat(page.getByText("Store Status: To-be-opened")).isVisible();
         assertThat(page.getByLabel("Store Number :")).isVisible();
-
+        // Click on Edit button to enable editing
         page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Edit Store")).click();
         assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Store Type: Pfs"))).isVisible();
         assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Parent Store Number:"))).isVisible();
@@ -197,25 +197,29 @@ public class CreateSainsburysPFSStoreTest {
         page.getByTestId("policelist-combobox-input").click();
         page.getByText(testData.getProperty("PoliceForcePFS")).click();
         page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Store Manager")).click();
-        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Store Manager")).fill(testData.getProperty("StoreManagerPFS"));
+        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Store Manager")).fill(testData.getProperty("StoreManager"));
         page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Latitude")).click();
         page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Latitude")).fill(testData.getProperty("LatitudePFS"));
         page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Longitude")).click();
         page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Longitude")).fill(testData.getProperty("LongitudePFS"));
+
+        // Navigate to Commercial Operations tab and fill in details
         page.locator("span").filter(new Locator.FilterOptions().setHasText("Commercial Operations")).first().click();
         page.getByTestId("pickingType").getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Open menu")).click();
         page.getByText("Picking Centre").click();
         page.getByTestId("weather-combobox").getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Open menu")).click();
-        page.getByText(testData.getProperty("WeatherRegionPFS")).click();
+        page.getByText(testData.getProperty("WeatherRegion")).click();
         page.getByTestId("delivery-combobox-input").click();
-        page.getByText(testData.getProperty("DeliveryPriorityPFS")).click();
+        page.getByText(testData.getProperty("DeliveryPriority")).click();
 
         page.locator("summary").filter(new Locator.FilterOptions().setHasText("Opening Times")).click();
         page.getByRole(AriaRole.SWITCH, new Page.GetByRoleOptions().setName("Inherits Opening times from")).check();
 
+        // Navigate to Temporary closures Times tab and fill in details
         page.locator("span").filter(new Locator.FilterOptions().setHasText("Temporary closures")).first().click();
         page.locator("label").filter(new Locator.FilterOptions().setHasText("Inherits closed info from")).click();
 
+        // Navigate to Exception Times tab and fill in details
         page.locator("span").filter(new Locator.FilterOptions().setHasText("Exception Times")).first().click();
         page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Add a new exception time")).click();
         page.getByRole(AriaRole.CELL, new Page.GetByRoleOptions().setName("Open calendar")).getByTestId("Calendar-input-element").click();
@@ -229,12 +233,7 @@ public class CreateSainsburysPFSStoreTest {
         page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("End time").setExact(true)).click();
         page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("End time").setExact(true)).fill("12:00");
 
-//        String formattedDate = Utility.prepareDateAndAdvanceIfNeeded(targetDate, page);
-//        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(formattedDate)).click();
-//        page.getByPlaceholder("Select", new Page.GetByPlaceholderOptions().setExact(true)).click();
-//        page.getByText("Bank Holiday").click();
-//        page.getByTestId("OpenHour").getByLabel("").check();
-
+        // Navigate to Customer Notice tab and fill in details
         page.locator("summary").filter(new Locator.FilterOptions().setHasText("Customer Notice")).click();
         page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Message")).click();
         page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Message")).fill(testData.getProperty("CustomerNoticePFS"));
@@ -248,6 +247,7 @@ public class CreateSainsburysPFSStoreTest {
         page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Yes")).click();
         assertThat(page.getByText("Successfully updated store")).isVisible();
 
+        // Verify all the updated details are visible on the store details page
         page.navigate(testData.getProperty("url") + "store/sainsburys/" + pfsStoreNumber);
         assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Store Cluster Name: Co-"))).isVisible();
         assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Police Force Name: Avon and"))).isVisible();
@@ -258,21 +258,17 @@ public class CreateSainsburysPFSStoreTest {
         assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Latitude:"))).isVisible();
         page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName("Commercial Operations")).click();
         assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Picking Type: " + testData.getProperty("PickingTypePFS")))).isVisible();
-        assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Weather Region: " + testData.getProperty("WeatherRegionPFS")))).isVisible();
+        assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Weather Region: " + testData.getProperty("WeatherRegion")))).isVisible();
         assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Delivery Priority: Showcase"))).isVisible();
-
         page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName("Operating Times")).click();
         assertThat(page.getByLabel("Exception Times Table")).isVisible();
-
         page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName("Customer Notice")).click();
         assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Message: " + testData.getProperty("CustomerNoticePFS")))).isVisible();
-
         page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName("Facilities")).click();
         assertThat(page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Petrol station"))).isVisible();
         assertThat(page.getByText("Car Wash")).isVisible();
         assertThat(page.getByText("Diesel")).isVisible();
         assertThat(page.getByText("Petrol", new Page.GetByTextOptions().setExact(true))).isVisible();
-
         page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName("Audit History")).click();
         assertThat(page.getByRole(AriaRole.TABPANEL, new Page.GetByRoleOptions().setName("Audit History"))).isVisible();
     }

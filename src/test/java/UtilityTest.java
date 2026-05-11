@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class UtilityTest {
-    private final Path sequenceFile = Path.of("target", "store-number-sequence.txt");
+    private final Path sequenceFile = Path.of("resources", "store-number-sequence.txt");
     private String originalSequenceFileContents;
     private boolean sequenceFileOriginallyExisted;
 
@@ -44,7 +44,7 @@ class UtilityTest {
     }
 
     @Test
-    void getRandomFourDigitNumberStopsAfter9999InsteadOfRepeating() throws IOException {
+    void getRandomFourDigitStoreNumber() throws IOException {
         backupSequenceFile();
         Files.createDirectories(sequenceFile.getParent());
         Files.writeString(sequenceFile, "9998");

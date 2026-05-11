@@ -31,7 +31,7 @@ public class CreateSainsburysLocalStoreTest {
     private Browser browser;
     private BrowserContext context;
     private Page page;
-    private int storeNumber = Utility.getRandomFourDigitNumber();
+    private int storeNumber = Utility.getRandomFourDigitNumber() + 1;
 
     /**
      * Setup Playwright and browser once for all tests in this class.
@@ -85,7 +85,7 @@ public class CreateSainsburysLocalStoreTest {
         page.getByText("Sainsburys Local").click();
         page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Create")).click();
         page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Full Store Name *")).click();
-        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Full Store Name *")).fill(testData.getProperty("FullStoreName") + String.valueOf(storeNumber));
+        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Full Store Name *")).fill(testData.getProperty("FullStoreNameLocal") + String.valueOf(storeNumber));
         page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Store Number *")).click();
         page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Store Number *")).fill(String.valueOf(storeNumber));
         println("Store number :" + String.valueOf(storeNumber));
@@ -142,7 +142,7 @@ public class CreateSainsburysLocalStoreTest {
         assertThat(page.getByLabel("Store Name (20 chars) :")).isVisible();
         assertThat(page.getByLabel("Store Name (7 chars):")).isVisible();
         assertThat(page.getByLabel("Store Name (3 chars):")).isVisible();
-        assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Full Store Name : Test main"))).isVisible();
+        assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Full Store Name : Test Local store"))).isVisible();
         assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Address 1 : " + testData.getProperty("Address1")))).isVisible();
         assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Address 2: " + testData.getProperty("Address2")))).isVisible();
         page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("City : " + testData.getProperty("City"))).click();
@@ -277,7 +277,7 @@ public class CreateSainsburysLocalStoreTest {
 
         assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Public Telephone:"))).isVisible();
         assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Private Telephone:"))).isVisible();
-        assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Store Manager: Store Manager"))).isVisible();
+        assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Store Manager: helen sam"))).isVisible();
         assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Police Force Name: Cleveland"))).isVisible();
         assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Latitude:"))).isVisible();
         assertThat(page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Longitude:"))).isVisible();
